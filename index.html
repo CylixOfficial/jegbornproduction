@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jegborn Production Tool</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#D4AF37">
+    <link rel="icon" href="icon-192.png">
+    <script src="logo.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            background: #1a1a1a;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .logo-container {
+            background: transparent;
+            margin-bottom: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .logo {
+            max-width: 340px;
+            width: 70%;
+            height: auto;
+            display: inline-block;
+        }
+
+        .company-info {
+            text-align: center;
+            margin-top: 6px;
+            font-size: 1.05em;
+            position: relative;
+            z-index: 1;
+            color: #d4af37;
+        }
+
+        .company-info p {
+            margin: 4px 0;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            background: #333;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            color: #d4af37;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group-inline {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #ddd;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 2px solid #444;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+            font-family: 'Arial', sans-serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 10px rgba(212,175,55,0.3);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 2px dashed #555;
+            border-radius: 8px;
+            color: #ccc;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: #444;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            background: #4a4a4a;
+        }
+
+        .service-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+            flex: none;
+        }
+
+        .service-details {
+            flex: 1;
+        }
+
+        .service-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 1.1em;
+        }
+
+        .service-price {
+            color: #bbb;
+            font-size: 0.88em;
+            line-height: 1.5;
+        }
+
+        .service-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .package-selected {
+            border: 2px solid #d4af37 !important;
+            background: #4a4020 !important;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #444, #333);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 10px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 10px 40px rgba(212,175,55,0.2);
+        }
+
+        .summary h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .total {
+            font-size: 1.9em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: #1a1a1a;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.15em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(212,175,55,0.3);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #b8941f, #9c7a19);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212,175,55,0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Tab-Navigation */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #444;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            width: auto;
+            margin-top: 0;
+            padding: 14px 28px;
+            font-size: 1em;
+            background: #333;
+            color: #ccc;
+            border-radius: 10px 10px 0 0;
+            box-shadow: none;
+            border: 2px solid #444;
+            border-bottom: none;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .tab-button:hover {
+            background: #3d3d3d;
+            transform: none;
+            color: #fff;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: #1a1a1a;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Beatstore */
+        .beat-item {
+            background: #444;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .beat-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .beat-name-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #666;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.05em;
+            padding: 6px 4px;
+        }
+
+        .beat-name-input:focus {
+            outline: none;
+            border-bottom-color: #d4af37;
+        }
+
+        .beat-del-btn {
+            width: auto;
+            margin: 0;
+            padding: 10px 16px;
+            font-size: 0.82em;
+            white-space: nowrap;
+            background: linear-gradient(135deg, #a33, #822);
+            color: #fff;
+            box-shadow: none;
+        }
+
+        .beat-del-btn:hover {
+            background: linear-gradient(135deg, #c44, #a33);
+            transform: none;
+        }
+
+        audio {
+            width: 100%;
+            margin-top: 4px;
+        }
+
+        .beat-meta {
+            color: #999;
+            font-size: 0.78em;
+            margin-top: 8px;
+        }
+
+        .beat-empty {
+            color: #888;
+            font-style: italic;
+            padding: 10px 4px;
+        }
+
+        .hint-text {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 14px;
+            line-height: 1.5;
+        }
+
+        /* Impressum */
+        .impressum p {
+            margin-bottom: 6px;
+            line-height: 1.6;
+        }
+
+        .impressum a {
+            color: #d4af37;
+        }
+
+        .impressum .legal-note {
+            color: #999;
+            font-size: 0.85em;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logo.png" alt="Jegborn Production Logo" class="logo">
+            </div>
+            <div class="company-info">
+                <p>Clausthaler Straße 18 • 45145 Essen</p>
+                <p>jegbornofficial@gmail.com</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="tabs">
+                <button type="button" class="tab-button active" id="tabBtn-lizenzen" onclick="switchTab('lizenzen')">🎟️ Lizenzen + Preise</button>
+                <button type="button" class="tab-button" id="tabBtn-beatstore" onclick="switchTab('beatstore')">🎵 Beatstore</button>
+                <button type="button" class="tab-button" id="tabBtn-impressum" onclick="switchTab('impressum')">📄 Impressum</button>
+            </div>
+
+            <!-- ===================== TAB: LIZENZEN + PREISE ===================== -->
+            <div id="tab-lizenzen" class="tab-content active">
+
+                <div class="section">
+                    <h2>📝 Auftragsdaten</h2>
+                    <div class="form-group-inline">
+                        <div class="form-group">
+                            <label for="lizNehmer">Lizenznehmer</label>
+                            <input type="text" id="lizNehmer" placeholder="Vor- und Nachname">
+                        </div>
+                        <div class="form-group">
+                            <label for="lizDatum">Datum</label>
+                            <input type="date" id="lizDatum">
+                        </div>
+                    </div>
+                    <div class="form-group-inline">
+                        <div class="form-group">
+                            <label for="lizFirma">Firma / Künstler</label>
+                            <input type="text" id="lizFirma" placeholder="Künstlername">
+                        </div>
+                        <div class="form-group">
+                            <label for="lizNummer">Rechnungsnummer</label>
+                            <input type="text" id="lizNummer" placeholder="wird automatisch vergeben">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lizBeatName">Beat-Name</label>
+                        <input type="text" id="lizBeatName" placeholder="Titel des Beats">
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>🎚️ Lizenzpaket</h2>
+                    <p style="color:#aaa; margin-bottom:20px;">Gewünschtes Paket auswählen. Auf der Rechnung erscheint ausschließlich das ausgewählte Paket.</p>
+
+                    <div class="service-item" id="paketRowBasic">
+                        <input type="radio" name="lizenzPaket" id="paketBasic" value="basic" onchange="calculateLizenzTotal()">
+                        <div class="service-details">
+                            <div class="service-name">Basic Lease (MP3)</div>
+                            <div class="service-price">Nutzung für Musikaufnahmen · Vertrieb bis zu 2.000 Kopien · 100.000 Online-Audio-Streams · 1 Musikvideo · Live-Auftritte (kommerziell)</div>
+                        </div>
+                        <div class="service-controls">
+                            <input type="number" id="paketBasicPreis" value="20" min="0" step="1" style="width:90px;" oninput="calculateLizenzTotal()">
+                            <span>€</span>
+                        </div>
+                    </div>
+
+                    <div class="service-item" id="paketRowWav">
+                        <input type="radio" name="lizenzPaket" id="paketWav" value="wav" onchange="calculateLizenzTotal()">
+                        <div class="service-details">
+                            <div class="service-name">WAV Lease</div>
+                            <div class="service-price">Nutzung für Musikaufnahmen · Vertrieb bis zu 2.000 Kopien · 300.000 Online-Audio-Streams · 1 Musikvideo · Live-Auftritte (kommerziell) · Radio-Airplay (2 Sender)</div>
+                        </div>
+                        <div class="service-controls">
+                            <input type="number" id="paketWavPreis" value="30" min="0" step="1" style="width:90px;" oninput="calculateLizenzTotal()">
+                            <span>€</span>
+                        </div>
+                    </div>
+
+                    <div class="service-item" id="paketRowExclusive">
+                        <input type="radio" name="lizenzPaket" id="paketExclusive" value="exclusive" onchange="calculateLizenzTotal()">
+                        <div class="service-details">
+                            <div class="service-name">Exclusive</div>
+                            <div class="service-price">Nutzung für Musikaufnahmen · Vertrieb bis zu 5.000 Kopien · 500.000 Online-Audio-Streams · 1 Musikvideo · Live-Auftritte (kommerziell)</div>
+                        </div>
+                        <div class="service-controls">
+                            <input type="number" id="paketExclusivePreis" value="100" min="0" step="1" style="width:90px;" oninput="calculateLizenzTotal()">
+                            <span>€</span>
+                        </div>
+                    </div>
+
+                    <div class="service-item" id="paketRowUnlimited">
+                        <input type="radio" name="lizenzPaket" id="paketUnlimited" value="unlimited" onchange="calculateLizenzTotal()">
+                        <div class="service-details">
+                            <div class="service-name">Unlimited</div>
+                            <div class="service-price">Unbegrenzte Musikaufnahmen · Unbegrenzter Vertrieb · Unbegrenzte Online-Audio-Streams · Unbegrenzte Musikvideos · Unbegrenzte Live-Auftritte (kommerziell) · Unbegrenztes Radio-Airplay</div>
+                        </div>
+                        <div class="service-controls">
+                            <input type="text" id="paketUnlimitedPreis" placeholder="Preis auf Anfrage" style="width:170px;" oninput="calculateLizenzTotal()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary">
+                    <h2>💰 Gesamtpreis</h2>
+                    <div class="total" id="lizTotalDisplay">Bitte Lizenzpaket auswählen</div>
+
+                    <div class="form-group" style="margin-top:15px;">
+                        <label for="lizNotes">Hinweistext (erscheint auf der Rechnung, optional)</label>
+                        <textarea id="lizNotes" placeholder="z. B. Zahlungsziel, Bankverbindung, individuelle Hinweise..."></textarea>
+                    </div>
+
+                    <button onclick="printLizenzRechnung()">🖨️ Rechnung drucken</button>
+                </div>
+            </div>
+            <!-- ENDE tab-lizenzen -->
+
+            <!-- ===================== TAB: BEATSTORE ===================== -->
+            <div id="tab-beatstore" class="tab-content">
+
+                <div class="section">
+                    <h2>⬆️ Beat hochladen</h2>
+                    <div class="form-group">
+                        <label for="beatFileInput">Audiodatei auswählen (MP3 / WAV, auch mehrere gleichzeitig)</label>
+                        <input type="file" id="beatFileInput" accept="audio/*" multiple>
+                    </div>
+                    <button type="button" onclick="uploadSelectedBeats()">⬆️ Hochladen</button>
+                    <p class="hint-text">Die Beats werden lokal in diesem Browser gespeichert (nicht auf einem Server). Für dauerhaften Zugriff dieses Tool immer auf demselben Gerät im selben Browser öffnen.</p>
+                </div>
+
+                <div class="section">
+                    <h2>🎵 Meine Beats</h2>
+                    <div id="beatListEmpty" class="beat-empty">Noch keine Beats hochgeladen.</div>
+                    <div id="beatList"></div>
+                </div>
+            </div>
+            <!-- ENDE tab-beatstore -->
+
+            <!-- ===================== TAB: IMPRESSUM ===================== -->
+            <div id="tab-impressum" class="tab-content">
+                <div class="section impressum">
+                    <h2>📄 Impressum</h2>
+                    <p>Angaben gemäß § 5 TMG</p>
+                    <br>
+                    <p><strong>Jegborn Production</strong></p>
+                    <p>Clausthaler Straße 18</p>
+                    <p>45145 Essen</p>
+                    <br>
+                    <p><strong>Kontakt</strong></p>
+                    <p>E-Mail: <a href="mailto:jegbornofficial@gmail.com">jegbornofficial@gmail.com</a></p>
+
+                    <p class="legal-note">Dies ist eine vereinfachte Anbieterkennzeichnung. Je nach Rechtsform und Geschäftsumfang können weitere gesetzlich vorgeschriebene Angaben erforderlich sein (z. B. vertretungsberechtigte Person, USt-IdNr., Handelsregistereintrag, Angaben zur Streitschlichtung nach § 36 VSBG). Bitte ergänze diese bei Bedarf bzw. lass das Impressum rechtlich prüfen.</p>
+                </div>
+            </div>
+            <!-- ENDE tab-impressum -->
+
+        </div>
+    </div>
+
+<script>
+    // =============================================
+    // TABS
+    // =============================================
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
+        document.querySelectorAll('.tab-button').forEach(function(el) { el.classList.remove('active'); });
+        document.getElementById('tab-' + tab).classList.add('active');
+        document.getElementById('tabBtn-' + tab).classList.add('active');
+    }
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function formatEuro(value) {
+        return value.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    // =============================================
+    // LIZENZEN + PREISE
+    // =============================================
+    const LIZENZ_PAKETE = {
+        basic: {
+            label: 'Basic Lease (MP3)',
+            rowId: 'paketRowBasic',
+            priceFieldId: 'paketBasicPreis',
+            fixedPrice: true,
+            rights: [
+                'Nutzung für Musikaufnahmen',
+                'Vertrieb bis zu 2.000 Kopien',
+                '100.000 Online-Audio-Streams',
+                '1 Musikvideo',
+                'Live-Auftritte (kommerziell)'
+            ]
+        },
+        wav: {
+            label: 'WAV Lease',
+            rowId: 'paketRowWav',
+            priceFieldId: 'paketWavPreis',
+            fixedPrice: true,
+            rights: [
+                'Nutzung für Musikaufnahmen',
+                'Vertrieb bis zu 2.000 Kopien',
+                '300.000 Online-Audio-Streams',
+                '1 Musikvideo',
+                'Live-Auftritte (kommerziell)',
+                'Radio-Airplay (2 Sender)'
+            ]
+        },
+        exclusive: {
+            label: 'Exclusive',
+            rowId: 'paketRowExclusive',
+            priceFieldId: 'paketExclusivePreis',
+            fixedPrice: true,
+            rights: [
+                'Nutzung für Musikaufnahmen',
+                'Vertrieb bis zu 5.000 Kopien',
+                '500.000 Online-Audio-Streams',
+                '1 Musikvideo',
+                'Live-Auftritte (kommerziell)'
+            ]
+        },
+        unlimited: {
+            label: 'Unlimited',
+            rowId: 'paketRowUnlimited',
+            priceFieldId: 'paketUnlimitedPreis',
+            fixedPrice: false,
+            rights: [
+                'Unbegrenzte Musikaufnahmen',
+                'Unbegrenzter Vertrieb',
+                'Unbegrenzte Online-Audio-Streams',
+                'Unbegrenzte Musikvideos',
+                'Unbegrenzte Live-Auftritte (kommerziell)',
+                'Unbegrenztes Radio-Airplay'
+            ]
+        }
+    };
+
+    function getSelectedLizenzPaket() {
+        const radios = document.getElementsByName('lizenzPaket');
+        for (const radio of radios) {
+            if (radio.checked) return radio.value;
+        }
+        return null;
+    }
+
+    function calculateLizenzTotal() {
+        Object.values(LIZENZ_PAKETE).forEach(function(p) {
+            document.getElementById(p.rowId).classList.remove('package-selected');
+        });
+
+        const key = getSelectedLizenzPaket();
+        const display = document.getElementById('lizTotalDisplay');
+
+        if (!key) {
+            display.textContent = 'Bitte Lizenzpaket auswählen';
+            return null;
+        }
+
+        const info = LIZENZ_PAKETE[key];
+        document.getElementById(info.rowId).classList.add('package-selected');
+
+        if (info.fixedPrice) {
+            const val = parseFloat(document.getElementById(info.priceFieldId).value) || 0;
+            display.textContent = 'Gesamtpreis: ' + formatEuro(val);
+            return val;
+        } else {
+            const val = document.getElementById(info.priceFieldId).value.trim();
+            display.textContent = val ? ('Gesamtpreis: ' + val) : 'Gesamtpreis: Preis auf Anfrage';
+            return val || null;
+        }
+    }
+
+    function printLizenzRechnung() {
+        const key = getSelectedLizenzPaket();
+        if (!key) {
+            alert('Bitte zuerst ein Lizenzpaket auswählen.');
+            return;
+        }
+        const info = LIZENZ_PAKETE[key];
+
+        const nehmer = document.getElementById('lizNehmer').value || '____________________';
+        const firma = document.getElementById('lizFirma').value;
+        const beatName = document.getElementById('lizBeatName').value || '____________________';
+        const rechnungNummer = document.getElementById('lizNummer').value;
+        const datum = document.getElementById('lizDatum').value;
+        const notes = document.getElementById('lizNotes').value;
+
+        let priceLabel;
+        if (info.fixedPrice) {
+            const val = parseFloat(document.getElementById(info.priceFieldId).value) || 0;
+            priceLabel = formatEuro(val);
+        } else {
+            const val = document.getElementById(info.priceFieldId).value.trim();
+            priceLabel = val || 'Preis auf Anfrage';
+        }
+
+        const formattedDate = datum ? new Date(datum).toLocaleDateString('de-DE') : new Date().toLocaleDateString('de-DE');
+
+        const printWindow = window.open('', '', 'height=900,width=800');
+        printWindow.document.write('<html><head><title>Jegborn Production - Rechnung</title>');
+        printWindow.document.write('<style>');
+        printWindow.document.write('@page { size: A4; margin: 14mm 16mm; }');
+        printWindow.document.write('* { box-sizing: border-box; }');
+        printWindow.document.write('body { font-family: Georgia, "Times New Roman", serif; color:#111; font-size: 12px; line-height: 1.4; margin:0; }');
+        printWindow.document.write('.company-details { text-align:center; margin-bottom: 14px; font-size: 11px; color: #8a8a8a; font-family: Arial, sans-serif; letter-spacing: .5px; }');
+        printWindow.document.write('.company-details p { margin: 2px 0; }');
+        printWindow.document.write('h1 { color:#111; text-align:center; font-size: 1.8em; letter-spacing: 2px; margin: 4px 0 2px 0; }');
+        printWindow.document.write('.subtitle { text-align:center; color:#c8a85a; font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 3px; margin-bottom: 14px; text-transform: uppercase; }');
+        printWindow.document.write('h2 { color: #111; border-bottom: 1px solid #d4af37; padding-bottom: 4px; margin: 18px 0 8px 0; font-size: 1em; font-family: Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }');
+        printWindow.document.write('.offer-meta { display:flex; justify-content: space-between; margin-bottom: 10px; font-size: 12px; font-family: Arial, sans-serif; }');
+        printWindow.document.write('.customer-section p { margin: 3px 0; }');
+        printWindow.document.write('.paket-box { border: 1px solid #d4af37; border-radius: 6px; padding: 14px 16px; margin-top: 8px; }');
+        printWindow.document.write('.paket-name { font-size: 1.15em; font-weight: bold; margin-bottom: 8px; }');
+        printWindow.document.write('.paket-rights { list-style: none; padding: 0; margin: 0 0 10px 0; font-family: Arial, sans-serif; font-size: 11.5px; }');
+        printWindow.document.write('.paket-rights li { padding-left: 14px; position: relative; margin-bottom: 4px; }');
+        printWindow.document.write('.paket-rights li:before { content: "–"; position:absolute; left:0; color:#d4af37; font-weight:bold; }');
+        printWindow.document.write('.paket-price-row { display:flex; justify-content: flex-end; border-top: 1px solid #eee; padding-top: 8px; font-family: Arial, sans-serif; font-size: 1.1em; font-weight: bold; }');
+        printWindow.document.write('.total-box { margin-top: 16px; text-align: center; font-size: 1.3em; font-weight: bold; color: #111; border-top: 3px solid #d4af37; padding-top: 10px; font-family: Arial, sans-serif; }');
+        printWindow.document.write('.terms p { margin: 0 0 8px 0; padding-left: 16px; position: relative; }');
+        printWindow.document.write('.terms p:before { content: "—"; position:absolute; left:0; color:#d4af37; }');
+        printWindow.document.write('.hinweis-box { margin-top: 14px; padding: 10px 14px; background: #fdf8ea; border: 1px solid #d4af37; border-radius: 6px; font-size: 0.9em; font-family: Arial, sans-serif; }');
+        printWindow.document.write('.footer { text-align: center; margin-top: 22px; font-size: 10px; color: #999; font-family: Arial, sans-serif; }');
+        printWindow.document.write('</style></head><body>');
+
+        printWindow.document.write('<div style="text-align:center; margin-bottom: 4px;"><img src="' + JEGBORN_LOGO + '" alt="Jegborn Production Logo" style="max-width: 170px; width: 100%; height: auto;"></div>');
+        printWindow.document.write('<div class="company-details"><p>Clausthaler Straße 18 • 45145 Essen</p><p>jegbornofficial@gmail.com</p></div>');
+        printWindow.document.write('<h1>RECHNUNG</h1>');
+        printWindow.document.write('<div class="subtitle">Beat License Agreement</div>');
+
+        printWindow.document.write('<div class="offer-meta"><div><strong>Rechnungsnummer:</strong> ' + escapeHtml(rechnungNummer) + '</div><div><strong>Datum:</strong> ' + formattedDate + '</div></div>');
+
+        printWindow.document.write('<h2>Kunde</h2>');
+        printWindow.document.write('<div class="customer-section">');
+        printWindow.document.write('<p><strong>Lizenznehmer:</strong> ' + escapeHtml(nehmer) + '</p>');
+        if (firma) {
+            printWindow.document.write('<p><strong>Firma / Künstler:</strong> ' + escapeHtml(firma) + '</p>');
+        }
+        printWindow.document.write('<p><strong>Beat:</strong> ' + escapeHtml(beatName) + '</p>');
+        printWindow.document.write('</div>');
+
+        printWindow.document.write('<h2>Lizenzpaket</h2>');
+        printWindow.document.write('<div class="paket-box">');
+        printWindow.document.write('<div class="paket-name">' + escapeHtml(info.label) + '</div>');
+        printWindow.document.write('<ul class="paket-rights">');
+        info.rights.forEach(function(r) {
+            printWindow.document.write('<li>' + escapeHtml(r) + '</li>');
+        });
+        printWindow.document.write('</ul>');
+        printWindow.document.write('<div class="paket-price-row">' + escapeHtml(priceLabel) + '</div>');
+        printWindow.document.write('</div>');
+
+        printWindow.document.write('<div class="total-box">Gesamtpreis: ' + escapeHtml(priceLabel) + '</div>');
+
+        printWindow.document.write('<h2>Lizenzbedingungen</h2>');
+        printWindow.document.write('<div class="terms">');
+        printWindow.document.write('<p>Mit dieser Lizenz erhält der oben genannte Lizenznehmer die vereinbarten Nutzungsrechte am genannten Beat.</p>');
+        printWindow.document.write('<p>Alle Urheberrechte verbleiben ausschließlich bei Jegborn Production, sofern nichts anderes schriftlich vereinbart wurde.</p>');
+        printWindow.document.write('<p>Eine Weitergabe, Vervielfältigung oder ein Weiterverkauf des Beats ist ohne ausdrückliche schriftliche Genehmigung untersagt.</p>');
+        printWindow.document.write('<p>Jegborn Production behält sämtliche geistigen Eigentumsrechte am Werk.</p>');
+        printWindow.document.write('</div>');
+
+        if (notes) {
+            printWindow.document.write('<div class="hinweis-box">' + escapeHtml(notes).replace(/\n/g, '<br>') + '</div>');
+        }
+
+        printWindow.document.write('<div class="footer"><p>© Jegborn Production – All Rights Reserved</p></div>');
+        printWindow.document.write('</body></html>');
+        printWindow.document.close();
+
+        var printed = false;
+        function doPrint() {
+            if (printed) return;
+            printed = true;
+            printWindow.focus();
+            printWindow.print();
+        }
+        printWindow.onload = doPrint;
+        setTimeout(doPrint, 1200);
+    }
+
+    // =============================================
+    // BEATSTORE (IndexedDB)
+    // =============================================
+    let beatsDB = null;
+
+    function openBeatsDB() {
+        return new Promise(function(resolve, reject) {
+            const req = indexedDB.open('jegbornBeatsDB', 1);
+            req.onupgradeneeded = function(e) {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains('beats')) {
+                    db.createObjectStore('beats', { keyPath: 'id', autoIncrement: true });
+                }
+            };
+            req.onsuccess = function(e) {
+                beatsDB = e.target.result;
+                resolve(beatsDB);
+            };
+            req.onerror = function(e) {
+                reject(e);
+            };
+        });
+    }
+
+    function uploadSelectedBeats() {
+        const input = document.getElementById('beatFileInput');
+        const files = Array.from(input.files || []);
+        if (!files.length || !beatsDB) return;
+
+        const tx = beatsDB.transaction('beats', 'readwrite');
+        const store = tx.objectStore('beats');
+        files.forEach(function(file) {
+            store.add({
+                name: file.name.replace(/\.[^/.]+$/, ''),
+                type: file.type,
+                size: file.size,
+                date: new Date().toISOString(),
+                blob: file
+            });
+        });
+        tx.oncomplete = function() {
+            input.value = '';
+            renderBeatList();
+        };
+    }
+
+    function renderBeatList() {
+        if (!beatsDB) return;
+        const tx = beatsDB.transaction('beats', 'readonly');
+        const store = tx.objectStore('beats');
+        const req = store.getAll();
+        req.onsuccess = function() {
+            const beats = req.result;
+            const list = document.getElementById('beatList');
+            const empty = document.getElementById('beatListEmpty');
+            list.innerHTML = '';
+            if (!beats.length) {
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+            beats.slice().reverse().forEach(function(b) {
+                const url = URL.createObjectURL(b.blob);
+                const item = document.createElement('div');
+                item.className = 'beat-item';
+                item.innerHTML =
+                    '<div class="beat-item-top">' +
+                        '<input type="text" class="beat-name-input" value="' + escapeHtml(b.name) + '" onchange="renameBeat(' + b.id + ', this.value)">' +
+                        '<button type="button" class="beat-del-btn" onclick="deleteBeat(' + b.id + ')">🗑️ Löschen</button>' +
+                    '</div>' +
+                    '<audio controls src="' + url + '"></audio>' +
+                    '<div class="beat-meta">' + (b.size / 1024 / 1024).toFixed(2) + ' MB • ' + new Date(b.date).toLocaleDateString('de-DE') + '</div>';
+                list.appendChild(item);
+            });
+        };
+    }
+
+    function renameBeat(id, newName) {
+        const tx = beatsDB.transaction('beats', 'readwrite');
+        const store = tx.objectStore('beats');
+        const req = store.get(id);
+        req.onsuccess = function() {
+            const rec = req.result;
+            if (rec) {
+                rec.name = newName;
+                store.put(rec);
+            }
+        };
+    }
+
+    function deleteBeat(id) {
+        if (!confirm('Diesen Beat wirklich löschen?')) return;
+        const tx = beatsDB.transaction('beats', 'readwrite');
+        tx.objectStore('beats').delete(id);
+        tx.oncomplete = function() {
+            renderBeatList();
+        };
+    }
+
+    // =============================================
+    // INIT
+    // =============================================
+    window.addEventListener('DOMContentLoaded', function() {
+        // Default date = today
+        const dateField = document.getElementById('lizDatum');
+        const now = new Date();
+        const pad = function(n) { return String(n).padStart(2, '0'); };
+        dateField.value = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+
+        // Auto-generate Rechnungsnummer
+        const nummerField = document.getElementById('lizNummer');
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        nummerField.value = 'JP-' + now.getFullYear() + '-' + rand;
+
+        openBeatsDB().then(renderBeatList).catch(function(err) {
+            console.error('IndexedDB konnte nicht geöffnet werden:', err);
+        });
+    });
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+            navigator.serviceWorker.register('service-worker.js').catch(function() {});
+        });
+    }
+</script>
+
+</body>
+</html>
